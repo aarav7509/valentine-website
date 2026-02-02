@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Georgia", serif;
+        background: #ffdde7;
+	overflow-y: auto;   /* enables vertical scrolling */
+        text-align: center;
+        color: #4a0e0e;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-top: 60px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+        font-size: 1.3rem;
+        width: 80%;
+        margin: 20px auto;
+        line-height: 1.6;
+        animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: red;
+        font-size: 24px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) translateX(0); opacity: 0.7; }
+        100% { transform: translateY(-120vh) translateX(20px); opacity: 0; }
+    }
+
+    button {
+        background: #b3003b;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff0055;
+        transform: scale(1.1);
+    }
+
+    #quiz, #final {
+        display: none;
+        animation: fadeIn 1.5s ease-in-out;
+    }
+
+    #answer {
+        font-size: 2rem;
+        margin-top: 30px;
+    }
+
+    /* Love Meter */
+    #meter-container {
+        width: 80%;
+        height: 25px;
+        background: #ffd1dc;
+        border-radius: 20px;
+        margin: 30px auto;
+        overflow: hidden;
+        border: 2px solid #b3003b;
+    }
+
+    #meter-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(to right, #ff4d79, #ff99ac);
+        transition: width 0.6s ease-in-out;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bg-music" autoplay loop muted>
+    <source src="YOUR-SONG-FILE.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Unmute after a short delay to bypass autoplay restrictions
+window.addEventListener("load", () => {
+    const audio = document.getElementById("bg-music");
+    setTimeout(() => {
+        audio.muted = false;
+        audio.play().catch(() => {});
+    }, 500);
+});
+
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 30) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+// Love meter logic
+let meterProgress = 0;
+function fillMeter() {
+    meterProgress += 33; 
+    if (meterProgress > 100) meterProgress = 100;
+    document.getElementById("meter-fill").style.width = meterProgress + "%";
+}
+
+// Confetti burst
+function confettiBurst() {
+    for (let i = 0; i < 150; i++) {
+        const confetti = document.createElement("div");
+        confetti.style.position = "fixed";
+        confetti.style.top = "-10px";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.width = "8px";
+        confetti.style.height = "8px";
+        confetti.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        confetti.style.opacity = "0.9";
+        confetti.style.borderRadius = "50%";
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+        confetti.style.animation = `fall ${3 + Math.random() * 3}s linear forwards`;
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 6000);
+    }
+}
+
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes fall {
+    to {
+        transform: translateY(120vh) rotate(720deg);
+        opacity: 0;
+    }
+}`;
+document.head.appendChild(style);
+</script>
+
+<h1>To My Beautiful Wife ❤️</h1>
+
+<p>
+My love, you are the warmth in my days and the peace in my nights.  
+Before I ask you something special, let’s play a little game together…
+</p>
+
+<button onclick="startQuiz()">Start the Quiz</button>
+
+<!-- LOVE METER -->
+<div id="meter-container">
+    <div id="meter-fill"></div>
+</div>
+
+<!-- QUIZ SECTION -->
+<div id="quiz">
+    <h2>Quiz Time 💕</h2>
+
+    <p>1. What do you think I love most about you?</p>
+    <button onclick="next()">Your smile</button>
+    <button onclick="next()">Your Sassyness</button>
+    <button onclick="next()">Everything about you</button>
+
+    <p>2. What is my favourite moment with you?</p>
+    <button onclick="next()">Our walks</button>
+    <button onclick="next()">Our adventures</button>
+    <button onclick="next()">Every moment with you</button>
+
+    <p>3. How long will I love you?</p>
+    <button onclick="showFinal()">Forever</button>
+    <button onclick="showFinal()">Always</button>
+    <button onclick="showFinal()">More than forever</button>
+</div>
+
+<!-- FINAL QUESTION -->
+<div id="final">
+    <h2>Now for the real question… ❤️</h2>
+    <h2>Will you be my Valentine?</h2>
+
+    <button onclick="sayYes()">Yes, my love</button>
+    <button onclick="sayNo()">Maybe… ask again 😉</button>
+
+    <div id="answer"></div>
+</div>
+
+<script>
+function startQuiz() {
+    document.getElementById("quiz").style.display = "block";
+}
+
+function next() {
+    fillMeter();
+}
+
+function showFinal() {
+    fillMeter();
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("final").style.display = "block";
+}
+
+function sayYes() {
+    document.getElementById("answer").innerHTML =
+        "You just made my heart the happiest it has ever been ❤️";
+    confettiBurst();
+}
+
+function sayNo() {
+    document.getElementById("answer").innerHTML =
+        "I’ll keep asking… because loving you is forever 💕";
+}
+</script>
+
+</body>
+</html>
